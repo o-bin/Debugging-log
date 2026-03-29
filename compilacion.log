@@ -1,0 +1,60 @@
+In file included from third_party/Eigen/Core:164,
+                 from third_party/Eigen/Dense:1,
+                 from src/model/layer.h:3,
+                 from src/model/attention.h:3,
+                 from src/model/attention.cpp:1:
+third_party/Eigen/src/Core/VectorwiseOp.h: In instantiation of ‘typename Eigen::VectorwiseOp<ExpressionType, Direction>::ExtendedType<OtherDerived>::Type Eigen::VectorwiseOp<ExpressionType, Direction>::extendedTo(const Eigen::DenseBase<OtherDerived>&) const [with OtherDerived = Eigen::PartialReduxExpr<Eigen::Matrix<double, -1, -1>, Eigen::internal::member_maxCoeff<double, double>, 1>; ExpressionType = Eigen::Matrix<double, -1, -1>; int Direction = 1; typename ExtendedType<OtherDerived>::Type = Eigen::Replicate<Eigen::PartialReduxExpr<Eigen::Matrix<double, -1, -1>, Eigen::internal::member_maxCoeff<double, double>, 1>, -1, 1>]’:
+third_party/Eigen/src/Core/VectorwiseOp.h:653:35:   required from ‘Eigen::CwiseBinaryOp<Eigen::internal::scalar_difference_op<typename ExpressionType::Scalar, typename OtherDerived::Scalar>, const typename Eigen::internal::remove_all<typename Eigen::internal::ref_selector<T>::non_const_type>::type, const typename Eigen::VectorwiseOp<ExpressionType, Direction>::ExtendedType<OtherDerived>::Type> Eigen::VectorwiseOp<ExpressionType, Direction>::operator-(const Eigen::DenseBase<OtherDerived>&) const [with OtherDerived = Eigen::PartialReduxExpr<Eigen::Matrix<double, -1, -1>, Eigen::internal::member_maxCoeff<double, double>, 1>; ExpressionType = Eigen::Matrix<double, -1, -1>; int Direction = 1; typename ExpressionType::Scalar = double; typename OtherDerived::Scalar = double; typename Eigen::internal::remove_all<typename Eigen::internal::ref_selector<T>::non_const_type>::type = Eigen::Matrix<double, -1, -1>; typename Eigen::internal::ref_selector<T>::non_const_type = Eigen::Matrix<double, -1, -1>&; typename ExtendedType<OtherDerived>::Type = Eigen::Replicate<Eigen::PartialReduxExpr<Eigen::Matrix<double, -1, -1>, Eigen::internal::member_maxCoeff<double, double>, 1>, -1, 1>]’
+src/model/attention.cpp:10:65:   required from here
+third_party/Eigen/src/Core/util/Macros.h:1315:34: error: static assertion failed: YOU_PASSED_A_COLUMN_VECTOR_BUT_A_ROW_VECTOR_WAS_EXPECTED
+ 1315 | #define EIGEN_IMPLIES(a,b) (!(a) || (b))
+      |                            ~~~~~~^~~~~~~
+third_party/Eigen/src/Core/util/StaticAssert.h:33:54: note: in definition of macro ‘EIGEN_STATIC_ASSERT’
+   33 |     #define EIGEN_STATIC_ASSERT(X,MSG) static_assert(X,#MSG);
+      |                                                      ^
+third_party/Eigen/src/Core/VectorwiseOp.h:235:27: note: in expansion of macro ‘EIGEN_IMPLIES’
+  235 |       EIGEN_STATIC_ASSERT(EIGEN_IMPLIES(isHorizontal, OtherDerived::MaxRowsAtCompileTime==1),
+      |                           ^~~~~~~~~~~~~
+third_party/Eigen/src/Core/util/Macros.h:1315:34: note: ‘((((int)Eigen::VectorwiseOp<Eigen::Matrix<double, -1, -1>, 1>::isHorizontal) == 0) || (((int)Eigen::DenseBase<Eigen::PartialReduxExpr<Eigen::Matrix<double, -1, -1>, Eigen::internal::member_maxCoeff<double, double>, 1> >::MaxRowsAtCompileTime) == 1))’ evaluates to false
+ 1315 | #define EIGEN_IMPLIES(a,b) (!(a) || (b))
+      |                            ~~~~~~^~~~~~~
+third_party/Eigen/src/Core/util/StaticAssert.h:33:54: note: in definition of macro ‘EIGEN_STATIC_ASSERT’
+   33 |     #define EIGEN_STATIC_ASSERT(X,MSG) static_assert(X,#MSG);
+      |                                                      ^
+third_party/Eigen/src/Core/VectorwiseOp.h:235:27: note: in expansion of macro ‘EIGEN_IMPLIES’
+  235 |       EIGEN_STATIC_ASSERT(EIGEN_IMPLIES(isHorizontal, OtherDerived::MaxRowsAtCompileTime==1),
+      |                           ^~~~~~~~~~~~~
+In file included from third_party/Eigen/Core:164,
+                 from third_party/Eigen/Dense:1,
+                 from src/model/layer.h:3,
+                 from src/model/attention.h:3,
+                 from src/model/transformer.h:3,
+                 from src/model/transformer.cpp:1:
+third_party/Eigen/src/Core/VectorwiseOp.h: In instantiation of ‘typename Eigen::VectorwiseOp<ExpressionType, Direction>::ExtendedType<OtherDerived>::Type Eigen::VectorwiseOp<ExpressionType, Direction>::extendedTo(const Eigen::DenseBase<OtherDerived>&) const [with OtherDerived = Eigen::CwiseUnaryOp<Eigen::internal::scalar_sqrt_op<double>, const Eigen::CwiseBinaryOp<Eigen::internal::scalar_sum_op<double, double>, const Eigen::ArrayWrapper<Eigen::Matrix<double, -1, 1> >, const Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, const Eigen::Array<double, -1, 1> > > >; ExpressionType = Eigen::ArrayWrapper<Eigen::CwiseBinaryOp<Eigen::internal::scalar_difference_op<double, double>, const Eigen::Matrix<double, -1, -1>, const Eigen::Replicate<Eigen::Matrix<double, -1, 1>, 1, -1> > >; int Direction = 1; typename ExtendedType<OtherDerived>::Type = Eigen::Replicate<Eigen::CwiseUnaryOp<Eigen::internal::scalar_sqrt_op<double>, const Eigen::CwiseBinaryOp<Eigen::internal::scalar_sum_op<double, double>, const Eigen::ArrayWrapper<Eigen::Matrix<double, -1, 1> >, const Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, const Eigen::Array<double, -1, 1> > > >, -1, 1>]’:
+third_party/Eigen/src/Core/VectorwiseOp.h:683:35:   required from ‘Eigen::CwiseBinaryOp<Eigen::internal::scalar_quotient_op<typename ExpressionType::Scalar>, const typename Eigen::internal::remove_all<typename Eigen::internal::ref_selector<T>::non_const_type>::type, const typename Eigen::VectorwiseOp<ExpressionType, Direction>::ExtendedType<OtherDerived>::Type> Eigen::VectorwiseOp<ExpressionType, Direction>::operator/(const Eigen::DenseBase<OtherDerived>&) const [with OtherDerived = Eigen::CwiseUnaryOp<Eigen::internal::scalar_sqrt_op<double>, const Eigen::CwiseBinaryOp<Eigen::internal::scalar_sum_op<double, double>, const Eigen::ArrayWrapper<Eigen::Matrix<double, -1, 1> >, const Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, const Eigen::Array<double, -1, 1> > > >; ExpressionType = Eigen::ArrayWrapper<Eigen::CwiseBinaryOp<Eigen::internal::scalar_difference_op<double, double>, const Eigen::Matrix<double, -1, -1>, const Eigen::Replicate<Eigen::Matrix<double, -1, 1>, 1, -1> > >; int Direction = 1; typename ExpressionType::Scalar = double; typename Eigen::internal::remove_all<typename Eigen::internal::ref_selector<T>::non_const_type>::type = Eigen::ArrayWrapper<Eigen::CwiseBinaryOp<Eigen::internal::scalar_difference_op<double, double>, const Eigen::Matrix<double, -1, -1>, const Eigen::Replicate<Eigen::Matrix<double, -1, 1>, 1, -1> > >; typename Eigen::internal::ref_selector<T>::non_const_type = Eigen::ArrayWrapper<Eigen::CwiseBinaryOp<Eigen::internal::scalar_difference_op<double, double>, const Eigen::Matrix<double, -1, -1>, const Eigen::Replicate<Eigen::Matrix<double, -1, 1>, 1, -1> > >; typename ExtendedType<OtherDerived>::Type = Eigen::Replicate<Eigen::CwiseUnaryOp<Eigen::internal::scalar_sqrt_op<double>, const Eigen::CwiseBinaryOp<Eigen::internal::scalar_sum_op<double, double>, const Eigen::ArrayWrapper<Eigen::Matrix<double, -1, 1> >, const Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, const Eigen::Array<double, -1, 1> > > >, -1, 1>]’
+src/model/transformer.cpp:9:87:   required from here
+third_party/Eigen/src/Core/util/Macros.h:1315:34: error: static assertion failed: YOU_PASSED_A_COLUMN_VECTOR_BUT_A_ROW_VECTOR_WAS_EXPECTED
+ 1315 | #define EIGEN_IMPLIES(a,b) (!(a) || (b))
+      |                            ~~~~~~^~~~~~~
+third_party/Eigen/src/Core/util/StaticAssert.h:33:54: note: in definition of macro ‘EIGEN_STATIC_ASSERT’
+   33 |     #define EIGEN_STATIC_ASSERT(X,MSG) static_assert(X,#MSG);
+      |                                                      ^
+third_party/Eigen/src/Core/VectorwiseOp.h:235:27: note: in expansion of macro ‘EIGEN_IMPLIES’
+  235 |       EIGEN_STATIC_ASSERT(EIGEN_IMPLIES(isHorizontal, OtherDerived::MaxRowsAtCompileTime==1),
+      |                           ^~~~~~~~~~~~~
+third_party/Eigen/src/Core/util/Macros.h:1315:34: note: ‘((((int)Eigen::VectorwiseOp<Eigen::ArrayWrapper<Eigen::CwiseBinaryOp<Eigen::internal::scalar_difference_op<double, double>, const Eigen::Matrix<double, -1, -1>, const Eigen::Replicate<Eigen::Matrix<double, -1, 1>, 1, -1> > >, 1>::isHorizontal) == 0) || (((int)Eigen::DenseBase<Eigen::CwiseUnaryOp<Eigen::internal::scalar_sqrt_op<double>, const Eigen::CwiseBinaryOp<Eigen::internal::scalar_sum_op<double, double>, const Eigen::ArrayWrapper<Eigen::Matrix<double, -1, 1> >, const Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, const Eigen::Array<double, -1, 1> > > > >::MaxRowsAtCompileTime) == 1))’ evaluates to false
+ 1315 | #define EIGEN_IMPLIES(a,b) (!(a) || (b))
+      |                            ~~~~~~^~~~~~~
+third_party/Eigen/src/Core/util/StaticAssert.h:33:54: note: in definition of macro ‘EIGEN_STATIC_ASSERT’
+   33 |     #define EIGEN_STATIC_ASSERT(X,MSG) static_assert(X,#MSG);
+      |                                                      ^
+third_party/Eigen/src/Core/VectorwiseOp.h:235:27: note: in expansion of macro ‘EIGEN_IMPLIES’
+  235 |       EIGEN_STATIC_ASSERT(EIGEN_IMPLIES(isHorizontal, OtherDerived::MaxRowsAtCompileTime==1),
+      |                           ^~~~~~~~~~~~~
+src/data/tokenizer.cpp: In member function ‘std::vector<int> hwsb::Tokenizer::encode(const std::string&) const’:
+src/data/tokenizer.cpp:40:38: error: base operand of ‘->’ has non-pointer type ‘std::pair<int, int>’
+   40 |             if(i+1<t.size()&&t[i]==bp->first&&t[i+1]==bp->second){nts.push_back(mid);i++;}
+      |                                      ^~
+src/data/tokenizer.cpp:40:57: error: base operand of ‘->’ has non-pointer type ‘std::pair<int, int>’
+   40 |             if(i+1<t.size()&&t[i]==bp->first&&t[i+1]==bp->second){nts.push_back(mid);i++;}
+      |                                                         ^~
